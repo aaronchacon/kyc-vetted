@@ -1,1 +1,146 @@
-/* You can add global styles to this file, and also import other style files */
+// ─────────────────────────────────────────────────────────────────────────────
+// Level 3 lives in each component's .scss. This file: reset + shared
+// utilities, consuming ONLY semantic tokens (--vet-* / --agt-*).
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'styles/semantic';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--vet-text);
+  background: var(--vet-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--vet-action);
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Shared page container */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--vet-radius-lg);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.btn--primary {
+  color: var(--vet-action-contrast);
+  background: var(--vet-action);
+}
+
+.btn--primary:hover {
+  background: var(--vet-action-hover);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  color: var(--vet-text);
+  border-color: var(--vet-border);
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  background: var(--vet-hover);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vet-text-muted);
+}
+
+.field input,
+.field select {
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--vet-text);
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: var(--vet-radius-md);
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--vet-action);
+}
+
+/* Surface card */
+.card {
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: var(--vet-radius-xl);
+}
+
+/* Icon button (theme/language toggles) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-family: inherit;
+  color: var(--vet-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--vet-radius-sm);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  color: var(--vet-text);
+  background: var(--vet-hover);
+}

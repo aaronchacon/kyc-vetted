@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "kyc-copilot": {
+    "vetted": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "kyc-copilot:build:production"
+              "buildTarget": "vetted:build:production"
             },
             "development": {
-              "buildTarget": "kyc-copilot:build:development"
+              "buildTarget": "vetted:build:development"
             }
           },
           "defaultConfiguration": "development"
