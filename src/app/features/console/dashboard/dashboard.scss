@@ -102,3 +102,22 @@
     color: var(--agt-state-danger-color);
   }
 }
+
+/* Mobile-only back link: lives above the page title, not in the crowded bar */
+.dash__back {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .dash__back {
+    display: inline-flex;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--vet-text-muted);
+    text-decoration: none;
+  }
+
+  .dash__back:hover {
+    color: var(--vet-text);
+  }
+}
