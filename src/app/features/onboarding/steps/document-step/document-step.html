@@ -1,0 +1,59 @@
+<section class="card step">
+  <h2>{{ text().document.heading }}</h2>
+  <p class="step__lead">{{ text().document.lead }}</p>
+
+  @if (!started()) {
+    <div class="doc__upload">
+      <img
+        src="samples/passport-anna-eriksson.svg"
+        [alt]="text().document.sampleAlt"
+        class="doc__preview"
+      />
+      <p class="doc__hint">{{ text().document.hint }}</p>
+      <button type="button" class="btn btn--primary" (click)="start()">
+        {{ text().document.useSample }}
+      </button>
+    </div>
+  } @else {
+    <div class="doc__trace">
+      <img
+        src="samples/passport-anna-eriksson.svg"
+        [alt]="text().document.sampleAlt"
+        class="doc__thumb"
+      />
+      <agt-plan [steps]="extraction().plan()" [title]="text().document.planTitle" />
+    </div>
+
+    @if (suggestionsReady()) {
+      <div class="doc__fields">
+        <p class="doc__fields-title">
+          <span aria-hidden="true">✦</span> {{ text().document.extractedTitle }}
+        </p>
+        @for (f of fieldStates; track f.key) {
+          <agt-suggestion
+            [label]="text().fieldLabels[f.key]"
+            [suggestion]="f.suggestion"
+            [confidence]="f.confidence"
+            [(value)]="f.value"
+            [(accepted)]="f.accepted"
+          />
+        }
+      </div>
+    }
+  }
+
+  <footer class="step__actions">
+    <button type="button" class="btn btn--ghost" (click)="back.emit()">
+      {{ text().back }}
+    </button>
+    <button
+      type="button"
+      class="btn btn--primary"
+      [disabled]="!canContinue()"
+      [attr.title]="suggestionsReady() && !canContinue() ? text().document.gateHint : null"
+      (click)="next.emit()"
+    >
+      {{ text().continue }}
+    </button>
+  </footer>
+</section>

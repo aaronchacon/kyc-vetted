@@ -1,0 +1,44 @@
+.step {
+  padding: 28px;
+}
+
+.step h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.step__lead {
+  margin: 0 0 20px;
+  color: var(--vet-text-muted);
+}
+
+.ver__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ver__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--agt-state-success-color);
+  background: var(--agt-state-success-background);
+  border-radius: var(--vet-radius-pill);
+}
+
+.ver__badge--score {
+  color: var(--vet-text);
+  background: var(--vet-surface-muted);
+}
+
+.step__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}

@@ -1,0 +1,25 @@
+.step {
+  padding: 28px;
+}
+
+.step h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.step__lead {
+  margin: 0 0 24px;
+  color: var(--vet-text-muted);
+}
+
+.step__grid {
+  display: grid;
+  gap: 18px;
+}
+
+.step__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}

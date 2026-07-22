@@ -1,0 +1,24 @@
+<section class="card step">
+  <h2>{{ text().verification.heading }}</h2>
+  <p class="step__lead">{{ text().verification.lead }}</p>
+
+  <agt-plan [steps]="extraction().plan()" [title]="text().verification.planTitle" />
+
+  <div class="ver__badges">
+    <span class="ver__badge">{{ text().verification.docVerified }}</span>
+    <span class="ver__badge">{{ text().verification.sanctionsClear }}</span>
+    <span class="ver__badge ver__badge--score">
+      {{ text().verification.riskLabel }} <strong class="mono">18/100</strong> ·
+      {{ text().verification.riskLow }}
+    </span>
+  </div>
+
+  <footer class="step__actions">
+    <button type="button" class="btn btn--ghost" (click)="back.emit()">
+      {{ text().back }}
+    </button>
+    <button type="button" class="btn btn--primary" (click)="next.emit()">
+      {{ text().continue }}
+    </button>
+  </footer>
+</section>

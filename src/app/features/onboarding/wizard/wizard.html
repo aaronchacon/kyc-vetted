@@ -1,0 +1,68 @@
+<div class="wiz">
+  <header class="wiz__header">
+    <a routerLink="/" class="wiz__brand">
+      <span class="wiz__logo" aria-hidden="true"></span>
+      <strong>Vetted</strong>
+    </a>
+    <div class="wiz__tools">
+      <span class="wiz__mode mono">{{ text().fixtureMode }}</span>
+      <app-language-toggle />
+      <app-theme-toggle />
+    </div>
+  </header>
+
+  <main class="wiz__main">
+    @if (done()) {
+      <section class="wiz__success card">
+        <span class="wiz__success-icon" aria-hidden="true">✓</span>
+        <h1>{{ text().success.title }}</h1>
+        <p>
+          {{ text().success.beforeId }} <strong class="mono">KYC-2041</strong>
+          {{ text().success.afterId }}
+        </p>
+        <a routerLink="/admin" class="btn btn--primary">
+          {{ text().success.cta }}
+        </a>
+      </section>
+    } @else {
+      <nav class="wiz__steps" [attr.aria-label]="text().progressAria">
+        @for (label of text().steps; track $index; let i = $index) {
+          <div class="wiz__step" [class.is-active]="i === step()" [class.is-done]="i < step()">
+            <span class="wiz__step-dot">{{ i < step() ? '✓' : i + 1 }}</span>
+            <span class="wiz__step-label">{{ label }}</span>
+          </div>
+        }
+      </nav>
+
+      @switch (step()) {
+        @case (0) {
+          <app-identity-step (next)="next()" />
+        }
+        @case (1) {
+          <app-document-step [extraction]="extraction" (next)="next()" (back)="back()" />
+        }
+        @case (2) {
+          <app-verification-step [extraction]="extraction" (next)="next()" (back)="back()" />
+        }
+        @case (3) {
+          <app-review-step (submitted)="finish()" (back)="back()" />
+        }
+      }
+    }
+  </main>
+
+  <!-- Assistant: available across the whole wizard; the store lives on the
+       wizard, so the conversation survives step changes. -->
+  <agt-sidebar [title]="text().sidebarTitle" side="right" [badge]="true" [(open)]="assistantOpen">
+    @defer (when assistantOpen()) {
+      <agt-chat
+        [store]="assistant"
+        [emptyTitle]="text().chat.emptyTitle"
+        [suggestions]="assistantSuggestions()"
+        [placeholder]="text().chat.placeholder"
+      />
+    } @placeholder {
+      <div style="padding: 16px"></div>
+    }
+  </agt-sidebar>
+</div>

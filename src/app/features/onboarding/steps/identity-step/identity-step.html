@@ -1,0 +1,45 @@
+<section class="card step">
+  <h2>{{ text().identity.heading }}</h2>
+  <p class="step__lead">{{ text().identity.lead }}</p>
+
+  <div class="step__grid">
+    <div class="field">
+      <label for="fullName">{{ text().fieldLabels.fullName }}</label>
+      <input
+        id="fullName"
+        type="text"
+        [placeholder]="text().identity.fullNamePlaceholder"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+      />
+    </div>
+    <div class="field">
+      <label for="email">{{ text().fieldLabels.email }}</label>
+      <input
+        id="email"
+        type="email"
+        [placeholder]="text().identity.emailPlaceholder"
+        [value]="email()"
+        (input)="email.set($any($event.target).value)"
+      />
+    </div>
+    <div class="field">
+      <label for="country">{{ text().fieldLabels.country }}</label>
+      <select id="country" [value]="country()" (change)="country.set($any($event.target).value)">
+        <option value="" disabled selected>
+          {{ text().identity.countryPlaceholder }}
+        </option>
+        @for (c of countries; track c.code) {
+          <option [value]="c.code">{{ countryLabel(c, locale()) }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <footer class="step__actions">
+    <span></span>
+    <button type="button" class="btn btn--primary" [disabled]="!valid()" (click)="continueNext()">
+      {{ text().continue }}
+    </button>
+  </footer>
+</section>
