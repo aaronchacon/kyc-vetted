@@ -1,59 +1,48 @@
-# KycCopilot
+# Vetted
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+**AI-assisted KYC onboarding — the first real consumer of
+[`@ng-agentic/core`](https://www.npmjs.com/package/@ng-agentic/core).**
 
-## Development server
+Upload a document and watch the form complete itself: a vision "model" extracts
+the fields, every AI-filled value is labelled with its confidence, a contextual
+assistant answers questions along the way, and a compliance officer closes the
+case through a human-in-the-loop approval gate.
 
-To start a local development server, run:
+## What it demonstrates
 
-```bash
-ng serve
-```
+| Surface | Components |
+| --- | --- |
+| Onboarding wizard (light) | `agt-plan` (extraction trace), `agt-suggestion` (auto-fill with accept/edit + provenance), `agt-sidebar` + `agt-chat` (assistant), `agt-summary` (case review) |
+| Compliance console (dark) | dense case table, `agt-summary`, `agt-chat` + `agt-tool-call` (visible sanctions screening), **`agt-approval`** — the run genuinely pauses until a human decides |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Provenance is tracked per field (`empty → ai → human`): accepting an AI
+suggestion marks it AI-filled; editing it afterwards flips it to
+"edited by you". The reviewer sees exactly who produced every value.
 
-## Code scaffolding
+## Fixture-first architecture
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The demo runs **entirely on fixtures** — no backend, no API keys, deployable as
+a static site:
 
-```bash
-ng generate component component-name
-```
+- `src/app/agent/transports.ts` — one `InjectionToken<AgentTransport>` per
+  agent surface (assistant, extraction, case chat, approval, summary).
+- `src/app/agent/fixtures/` — scripted `AgentEvent` sequences replayed by
+  `createFixtureTransport`, including a run that pauses on `approval_request`.
+- `src/app/agent/routed-fixture.ts` — picks a script by message content, so
+  one chat answers several canned questions.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+**Phase 2** (see `supabase/README.md`) swaps those factories for SSE transports
+backed by Supabase Edge Functions + a real LLM. The `AgentTransport` contract
+means nothing else changes.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Run it
 
 ```bash
-ng test
+npm install
+npm start        # http://localhost:4200
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Built with Angular 21 (standalone, signals, zoneless) and
+[`@ng-agentic/core` + `@ng-agentic/themes`](https://github.com/aaronchacon/agentic)
+installed from npm. Sample documents are synthetic — no real personal data
+anywhere.
