@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="Sample passport — Anna Maria Eriksson, Utopia (ICAO specimen data)">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7f1d1d"/>
+      <stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <clipPath id="card">
+      <rect x="0" y="0" width="560" height="360" rx="18"/>
+    </clipPath>
+    <clipPath id="photo">
+      <rect x="28" y="90" width="128" height="164" rx="8"/>
+    </clipPath>
+    <linearGradient id="photoBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe6d2"/>
+      <stop offset="1" stop-color="#e0d2b6"/>
+    </linearGradient>
+    <linearGradient id="figure" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3a483"/>
+      <stop offset="1" stop-color="#9c8d6d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- full-bleed card: no outer margin, no stray background edge -->
+  <g clip-path="url(#card)">
+    <rect x="0" y="0" width="560" height="360" fill="#fdf6ec"/>
+    <rect x="0" y="0" width="560" height="64" fill="url(#cover)"/>
+
+    <!-- photo: clipped bust silhouette on a soft gradient -->
+    <rect x="28" y="90" width="128" height="164" rx="8" fill="url(#photoBg)"/>
+    <g clip-path="url(#photo)">
+      <path
+        fill="url(#figure)"
+        d="M 92 116
+           c 15 0 25 12 25 28
+           c 0 11 -5 21 -12 26
+           c -1 4 -1 8 1 11
+           c 22 5 34 20 37 43
+           l 2 30 l -106 0 l 2 -30
+           c 3 -23 15 -38 37 -43
+           c 2 -3 2 -7 1 -11
+           c -7 -5 -12 -15 -12 -26
+           c 0 -16 10 -28 25 -28 Z"
+      />
+    </g>
+    <rect x="28" y="90" width="128" height="164" rx="8" fill="none" stroke="#cdbfa4" stroke-width="1.5"/>
+
+    <!-- fields -->
+    <g font-family="'Courier New', monospace" font-size="13" fill="#8a7a5c">
+      <text x="184" y="104">SURNAME</text>
+      <text x="184" y="150">GIVEN NAMES</text>
+      <text x="184" y="196">NATIONALITY</text>
+      <text x="392" y="196">DATE OF BIRTH</text>
+      <text x="184" y="242">PASSPORT NO.</text>
+      <text x="392" y="242">DATE OF EXPIRY</text>
+    </g>
+    <g font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#2f2a20">
+      <text x="184" y="126">ERIKSSON</text>
+      <text x="184" y="172">ANNA MARIA</text>
+      <text x="184" y="218">UTOPIAN / UTO</text>
+      <text x="392" y="218">12 AUG 1990</text>
+      <text x="184" y="264">L898902C3</text>
+      <text x="392" y="264">15 APR 2031</text>
+    </g>
+
+    <!-- MRZ: 44-char lines, sized to fit inside the zone -->
+    <rect x="14" y="284" width="532" height="60" rx="6" fill="#f4ecdd"/>
+    <g font-family="'Courier New', monospace" font-size="14" fill="#4a4130">
+      <text x="24" y="308" textLength="512" lengthAdjust="spacingAndGlyphs">P&lt;UTOERIKSSON&lt;&lt;ANNA&lt;MARIA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+      <text x="24" y="332" textLength="512" lengthAdjust="spacingAndGlyphs">L898902C36UTO9008122F3104159&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;06</text>
+    </g>
+  </g>
+
+  <!-- header text above clip so it stays crisp -->
+  <text x="26" y="42" font-family="Georgia, serif" font-size="21" fill="#fef2f2" letter-spacing="5">PASSPORT · UTOPIA</text>
+  <text x="486" y="42" font-family="Georgia, serif" font-size="20" fill="#fecaca">UTO</text>
+
+  <!-- SPECIMEN watermark -->
+  <text x="280" y="200" font-family="Inter, sans-serif" font-size="60" font-weight="800" fill="#7f1d1d" fill-opacity="0.14" text-anchor="middle" transform="rotate(-18 280 200)">SPECIMEN</text>
+</svg>
