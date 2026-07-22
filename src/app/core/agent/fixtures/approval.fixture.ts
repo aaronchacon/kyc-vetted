@@ -41,7 +41,7 @@ export const APPROVAL_SCRIPT: Localized<FixtureScript> = {
       'All automated checks passed for case **KYC-2041**. A human decision is required to close it.',
     action: 'Close KYC case KYC-2041',
     payload:
-      '**Applicant:** Anna Maria Eriksson (ESP)\n\n**Document:** Passport L898902C3 — verified\n\n**Screening:** 0 sanctions matches · 0 adverse media hits\n\n**Risk:** 18/100 (Low)',
+      '**Applicant:** Anna Maria Eriksson (UTO)\n\n**Document:** Passport L898902C3 — verified\n\n**Screening:** 0 sanctions matches · 0 adverse media hits\n\n**Risk:** 18/100 (Low)',
     resume:
       '\n\nDecision recorded and written to the audit log. The applicant will be notified by email.',
   }),
@@ -50,7 +50,7 @@ export const APPROVAL_SCRIPT: Localized<FixtureScript> = {
       'Todas las comprobaciones automáticas del caso **KYC-2041** han pasado. Se requiere una decisión humana para cerrarlo.',
     action: 'Cerrar el caso KYC KYC-2041',
     payload:
-      '**Solicitante:** Anna Maria Eriksson (ESP)\n\n**Documento:** Pasaporte L898902C3 — verificado\n\n**Cribado:** 0 coincidencias de sanciones · 0 menciones en medios adversos\n\n**Riesgo:** 18/100 (Bajo)',
+      '**Solicitante:** Anna Maria Eriksson (UTO)\n\n**Documento:** Pasaporte L898902C3 — verificado\n\n**Cribado:** 0 coincidencias de sanciones · 0 menciones en medios adversos\n\n**Riesgo:** 18/100 (Bajo)',
     resume:
       '\n\nDecisión registrada y escrita en el registro de auditoría. El solicitante será notificado por correo electrónico.',
   }),

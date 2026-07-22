@@ -163,6 +163,7 @@
     flex: none;
     height: auto;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
@@ -171,9 +172,27 @@
   }
 
   .admin__scope,
-  .admin__nav,
   .admin__user {
     display: none;
+  }
+
+  /* The nav survives as a horizontal, scrollable strip below the bar row */
+  .admin__nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+
+    li {
+      flex: 0 0 auto;
+    }
+  }
+
+  .admin__nav-item {
+    white-space: nowrap;
+    padding: 6px 10px;
   }
 
   .admin__rail-footer {
@@ -187,6 +206,6 @@
   }
 
   .admin__back {
-    padding: 0;
+    display: none;
   }
 }

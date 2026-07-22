@@ -23,9 +23,12 @@
   align-items: center;
   gap: 10px;
   font-size: 0.95rem;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .land__logo {
+  flex: 0 0 22px;
   width: 22px;
   height: 22px;
   border-radius: var(--vet-radius-sm);
@@ -37,6 +40,8 @@
   align-items: center;
   gap: 18px;
   font-size: 0.88rem;
+  min-width: 0;
+  white-space: nowrap;
 
   a {
     color: var(--vet-text-muted);
@@ -403,6 +408,14 @@
 }
 
 /* ---------- Responsive ---------- */
+/* Topbar degrades in steps: the info chip goes first, text links next —
+   brand and toggles always stay. */
+@media (max-width: 1080px) {
+  .land__mode {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .land__hero {
     grid-template-columns: 1fr;

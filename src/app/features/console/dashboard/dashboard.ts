@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CaseService } from '../../../core/services/case.service';
 import { CASES } from '../../../core/data/cases.data';
 import { CaseStatus, type CaseRow } from '../../../core/models/case.model';
@@ -10,7 +11,7 @@ import { CONSOLE_I18N } from '../console.i18n';
 @Component({
   selector: 'app-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CaseDetail],
+  imports: [CaseDetail, RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
