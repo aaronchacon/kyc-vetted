@@ -24,7 +24,10 @@ const EN = {
     sanctionsLabel: 'Sanctions',
     sanctionsValue: '0 matches',
   },
-  approve: 'Approved · human-reviewed',
+  stamp: {
+    title: 'APPROVED',
+    meta: 'Human review · KYC-2041',
+  },
   steps: {
     one: {
       num: '01',
@@ -74,7 +77,10 @@ export const LANDING_I18N: Localized<typeof EN> = {
       sanctionsLabel: 'Sanciones',
       sanctionsValue: '0 coincidencias',
     },
-    approve: 'Aprobado · revisado por humano',
+    stamp: {
+      title: 'APROBADO',
+      meta: 'Revisión humana · KYC-2041',
+    },
     steps: {
       one: {
         num: '01',

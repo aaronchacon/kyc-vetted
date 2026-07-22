@@ -2,7 +2,7 @@
   <header class="land__bar">
     <span class="land__brand">
       <span class="land__logo" aria-hidden="true"></span>
-      <strong>Vetted</strong>
+      <strong>KYC Vetted</strong>
     </span>
     <nav class="land__nav">
       <span class="land__mode mono">{{ text().topbar.mode }}</span>
@@ -48,9 +48,10 @@
           <span class="land__chip land__chip--ok">✓</span>
         </div>
       </div>
-      <div class="land__approve">
-        <span class="land__approve-dot" aria-hidden="true">✓</span>
-        {{ text().approve }}
+      <div class="land__stamp" aria-hidden="true">
+        <span class="land__stamp-title">{{ text().stamp.title }}</span>
+        <span class="land__stamp-meta mono">{{ text().stamp.meta }}</span>
+        <span class="land__stamp-date mono">{{ stampDate() }}</span>
       </div>
     </div>
   </main>
