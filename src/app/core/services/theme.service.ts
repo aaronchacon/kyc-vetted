@@ -10,7 +10,7 @@ export type Theme = (typeof Theme)[keyof typeof Theme];
 
 export const THEMES: readonly Theme[] = Object.values(Theme);
 
-const STORAGE_KEY = 'vetted-theme';
+const STORAGE_KEY = 'kyc-vetted-theme';
 
 /**
  * App theme with per-surface defaults and a global user override.

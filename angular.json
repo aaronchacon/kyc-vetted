@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "vetted": {
+    "kyc-vetted": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "vetted:build:production"
+              "buildTarget": "kyc-vetted:build:production"
             },
             "development": {
-              "buildTarget": "vetted:build:development"
+              "buildTarget": "kyc-vetted:build:development"
             }
           },
           "defaultConfiguration": "development"

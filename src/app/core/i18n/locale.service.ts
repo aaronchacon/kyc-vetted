@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { LOCALES, Locale } from './locale.model';
 
-const STORAGE_KEY = 'vetted-locale';
+const STORAGE_KEY = 'kyc-vetted-locale';
 const DEFAULT_LOCALE: Locale = Locale.English;
 
 /** Client-side locale switching. English default, choice persisted. */

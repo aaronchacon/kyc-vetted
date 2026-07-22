@@ -1,7 +1,7 @@
 import { Base, definePreset, type Preset } from '@ng-agentic/themes';
 
 /**
- * Vetted brand: Base preset with a fintech slate-ink primary.
+ * KYC Vetted brand: Base preset with a fintech slate-ink primary.
  * The red→violet AI accent from Base is kept as-is — it is the visual
  * language for "the AI did this" across the whole demo.
  */

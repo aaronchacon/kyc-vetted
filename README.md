@@ -1,4 +1,4 @@
-# Vetted
+# KYC Vetted
 
 **AI-assisted KYC onboarding — the first real consumer of
 [`@ng-agentic/core`](https://www.npmjs.com/package/@ng-agentic/core).**
@@ -7,6 +7,11 @@ Upload a document and watch the form complete itself: a vision "model" extracts
 the fields, every AI-filled value is labelled with its confidence, a contextual
 assistant answers questions along the way, and a compliance officer closes the
 case through a human-in-the-loop approval gate.
+
+> **Why "KYC Vetted"?** To *vet* someone is to check them thoroughly before
+> trusting them — which is exactly what a KYC process does. The name states the
+> product's promise: every case leaves this app **vetted**, by AI doing the
+> heavy lifting and a human making the final call.
 
 ## What it demonstrates
 

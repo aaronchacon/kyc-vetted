@@ -11,7 +11,7 @@ const EN = {
       'was created. A compliance officer will take the final decision — usually within 24 hours.',
     cta: 'Open the compliance console →',
   },
-  sidebarTitle: 'Vetted Assistant',
+  sidebarTitle: 'KYC Vetted Assistant',
   chat: {
     emptyTitle: 'Questions about your verification?',
     placeholder: 'Ask the assistant',
@@ -31,7 +31,7 @@ export const WIZARD_I18N: Localized<typeof EN> = {
         'fue creado. Un oficial de cumplimiento tomará la decisión final — normalmente en menos de 24 horas.',
       cta: 'Abrir la consola de cumplimiento →',
     },
-    sidebarTitle: 'Asistente Vetted',
+    sidebarTitle: 'Asistente de KYC Vetted',
     chat: {
       emptyTitle: '¿Dudas sobre tu verificación?',
       placeholder: 'Pregunta al asistente',
