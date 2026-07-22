@@ -1,0 +1,85 @@
+<div class="land">
+  <header class="land__bar">
+    <span class="land__brand">
+      <span class="land__logo" aria-hidden="true"></span>
+      <strong>Vetted</strong>
+    </span>
+    <nav class="land__nav">
+      <span class="land__mode mono">{{ text().topbar.mode }}</span>
+      <a href="https://github.com/aaronchacon/agentic" target="_blank" rel="noreferrer">{{
+        text().topbar.builtWith
+      }}</a>
+      <a routerLink="/admin">{{ text().topbar.console }}</a>
+      <app-language-toggle />
+      <app-theme-toggle />
+    </nav>
+  </header>
+
+  <main class="land__hero">
+    <div class="land__copy">
+      <p class="land__eyebrow mono">{{ text().hero.eyebrow }}</p>
+      <h1 class="land__title" [innerHTML]="text().hero.title"></h1>
+      <p class="land__lead">{{ text().hero.lead }}</p>
+      <div class="land__actions">
+        <a routerLink="/onboarding" class="land__cta">{{ text().hero.ctaDemo }}</a>
+        <a routerLink="/admin" class="land__cta land__cta--ghost">{{ text().hero.ctaConsole }}</a>
+      </div>
+      <p class="land__fine mono">{{ text().hero.fine }}</p>
+    </div>
+
+    <div class="land__stage" aria-hidden="true">
+      <div class="land__stage-grid"></div>
+      <img src="samples/passport-anna-eriksson.svg" alt="" class="land__passport" />
+      <div class="land__extract card">
+        <p class="land__extract-title mono">{{ text().extract.title }}</p>
+        <div class="land__row">
+          <span>{{ text().extract.fullNameLabel }}</span>
+          <span class="mono">{{ text().extract.fullNameValue }}</span>
+          <span class="land__chip">✦ 98%</span>
+        </div>
+        <div class="land__row">
+          <span>{{ text().extract.passportLabel }}</span>
+          <span class="mono">{{ text().extract.passportValue }}</span>
+          <span class="land__chip">✦ 97%</span>
+        </div>
+        <div class="land__row">
+          <span>{{ text().extract.sanctionsLabel }}</span>
+          <span class="mono">{{ text().extract.sanctionsValue }}</span>
+          <span class="land__chip land__chip--ok">✓</span>
+        </div>
+      </div>
+      <div class="land__approve">
+        <span class="land__approve-dot" aria-hidden="true">✓</span>
+        {{ text().approve }}
+      </div>
+    </div>
+  </main>
+
+  <section class="land__how">
+    <div class="land__step">
+      <span class="land__num mono">{{ text().steps.one.num }}</span>
+      <h3>{{ text().steps.one.title }}</h3>
+      <p>{{ text().steps.one.body }}</p>
+    </div>
+    <div class="land__step">
+      <span class="land__num mono">{{ text().steps.two.num }}</span>
+      <h3>{{ text().steps.two.title }}</h3>
+      <p>{{ text().steps.two.body }}</p>
+    </div>
+    <div class="land__step">
+      <span class="land__num mono">{{ text().steps.three.num }}</span>
+      <h3>{{ text().steps.three.title }}</h3>
+      <p>{{ text().steps.three.body }}</p>
+    </div>
+  </section>
+
+  <footer class="land__footer">
+    <span>
+      {{ text().footer.builtBy }}
+      <a href="https://github.com/aaronchacon">Aarón Chacón</a>
+      {{ text().footer.withLib }}
+      <a href="https://www.npmjs.com/package/@ng-agentic/core">@ng-agentic/core</a>
+    </span>
+    <span class="mono">{{ text().footer.license }}</span>
+  </footer>
+</div>

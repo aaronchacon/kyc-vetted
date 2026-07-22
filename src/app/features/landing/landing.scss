@@ -1,0 +1,389 @@
+:host {
+  display: block;
+}
+
+.land {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.land__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.land__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.land__logo {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--vet-radius-sm);
+  background: var(--agt-ai-gradient);
+}
+
+.land__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.88rem;
+
+  a {
+    color: var(--vet-text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--vet-text);
+    }
+  }
+}
+
+.land__mode {
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  color: var(--agt-ai-color);
+  background: var(--agt-ai-subtle-background);
+  border: 1px solid var(--agt-ai-border-color);
+  border-radius: var(--vet-radius-pill);
+}
+
+/* ---------- Hero ---------- */
+.land__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vh, 96px) clamp(20px, 4vw, 48px) 64px;
+}
+
+.land__eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--vet-text-muted);
+  animation: rise 0.6s ease both;
+}
+
+.land__title {
+  margin: 0 0 20px;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  animation: rise 0.6s ease 0.08s both;
+}
+
+/* The gradient span arrives via [innerHTML], which bypasses Angular's scoped
+   style attributes — pierce the encapsulation from a scoped parent. */
+:host ::ng-deep .land__grad {
+  background: var(--agt-ai-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.land__lead {
+  margin: 0 0 30px;
+  max-width: 46ch;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--vet-text-muted);
+  animation: rise 0.6s ease 0.16s both;
+}
+
+.land__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: rise 0.6s ease 0.24s both;
+}
+
+.land__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 24px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--vet-action-contrast);
+  text-decoration: none;
+  background: var(--vet-action);
+  border: 1px solid transparent;
+  border-radius: var(--vet-radius-md);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--vet-shadow-raise);
+  }
+}
+
+.land__cta--ghost {
+  color: var(--vet-text);
+  background: transparent;
+  border-color: var(--vet-border);
+
+  &:hover {
+    background: var(--vet-hover);
+    box-shadow: none;
+  }
+}
+
+.land__fine {
+  margin: 22px 0 0;
+  font-size: 0.75rem;
+  color: var(--vet-text-soft);
+  animation: rise 0.6s ease 0.32s both;
+}
+
+/* ---------- Stage (layered product mock) ---------- */
+.land__stage {
+  position: relative;
+  min-height: 420px;
+}
+
+.land__stage-grid {
+  position: absolute;
+  inset: -12% -8%;
+  background-image: radial-gradient(var(--vet-border) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 78%);
+}
+
+.land__passport {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  width: min(340px, 72%);
+  border-radius: var(--vet-radius-md);
+  box-shadow: var(--vet-shadow-float);
+  transform: rotate(-4deg);
+  animation: rise 0.7s ease 0.2s both;
+}
+
+.land__extract {
+  position: absolute;
+  right: 0;
+  top: 34%;
+  width: min(330px, 82%);
+  padding: 16px 18px;
+  box-shadow: var(--vet-shadow-float);
+  animation: rise 0.7s ease 0.4s both;
+}
+
+.land__extract-title {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  color: var(--agt-ai-color);
+}
+
+.land__row {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 0.82rem;
+  border-top: 1px solid var(--vet-border);
+
+  > span:first-child {
+    color: var(--vet-text-muted);
+  }
+}
+
+.land__chip {
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--agt-ai-color);
+  background: var(--agt-ai-subtle-background);
+  border: 1px solid var(--agt-ai-border-color);
+  border-radius: var(--vet-radius-pill);
+}
+
+.land__chip--ok {
+  color: var(--agt-state-success-color);
+  background: var(--agt-state-success-background);
+  border-color: transparent;
+}
+
+.land__approve {
+  position: absolute;
+  left: 8%;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: var(--vet-radius-pill);
+  box-shadow: var(--vet-shadow-float);
+  animation:
+    rise 0.7s ease 0.6s both,
+    float 5s ease-in-out 1.4s infinite;
+}
+
+.land__approve-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 0.75rem;
+  color: var(--vet-action-contrast);
+  border-radius: 50%;
+  background: var(--agt-state-success-color);
+}
+
+/* ---------- How it works ---------- */
+.land__how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px clamp(20px, 4vw, 48px) 72px;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: clamp(20px, 4vw, 48px);
+    right: clamp(20px, 4vw, 48px);
+    height: 2px;
+    background: var(--agt-ai-gradient);
+    opacity: 0.6;
+  }
+}
+
+.land__step {
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--vet-text-muted);
+  }
+}
+
+.land__num {
+  display: inline-block;
+  margin: 26px 0 10px;
+  font-size: 0.8rem;
+  color: var(--agt-ai-color);
+}
+
+/* ---------- Footer ---------- */
+.land__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 22px clamp(20px, 4vw, 48px);
+  font-size: 0.85rem;
+  color: var(--vet-text-muted);
+  border-top: 1px solid var(--vet-border);
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--vet-text);
+    }
+  }
+
+  .mono {
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.land__passport {
+  @keyframes rise-tilt {
+    from {
+      opacity: 0;
+      transform: rotate(-4deg) translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-4deg) translateY(0);
+    }
+  }
+  animation-name: rise-tilt;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .land__eyebrow,
+  .land__title,
+  .land__lead,
+  .land__actions,
+  .land__fine,
+  .land__passport,
+  .land__extract,
+  .land__approve {
+    animation: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .land__hero {
+    grid-template-columns: 1fr;
+    padding-bottom: 32px;
+  }
+
+  .land__stage {
+    min-height: 400px;
+  }
+
+  .land__nav a {
+    display: none;
+  }
+}
