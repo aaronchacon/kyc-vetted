@@ -1,0 +1,61 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Level 2 · Semantic tokens — the ONLY vocabulary component styles may use
+// (--vet-*), plus the library's --agt-* tokens. Light values on :root, dark
+// overrides under the library's dark selector so both systems flip together.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'primitives' as p;
+
+:root {
+  // Surfaces
+  --vet-page: #{p.$ink-25};
+  --vet-surface: #{p.$white};
+  --vet-surface-muted: #{p.$ink-50};
+  --vet-border: #{p.$ink-100};
+
+  // Text
+  --vet-text: #{p.$ink-900};
+  --vet-text-muted: #{p.$ink-600};
+  --vet-text-soft: #{p.$ink-400};
+
+  // Actions
+  --vet-action: #{p.$ink-800};
+  --vet-action-hover: #{p.$ink-900};
+  --vet-action-contrast: #{p.$white};
+  --vet-hover: #{p.$ink-50};
+
+  // Feedback (aliased to state colors so badges read the same everywhere)
+  --vet-ok: #{p.$green-500};
+  --vet-warn: #{p.$amber-500};
+  --vet-danger: #{p.$red-500};
+  --vet-info: #{p.$blue-500};
+
+  // Radii
+  --vet-radius-sm: #{p.$radius-sm};
+  --vet-radius-md: #{p.$radius-md};
+  --vet-radius-lg: #{p.$radius-lg};
+  --vet-radius-xl: #{p.$radius-xl};
+  --vet-radius-pill: #{p.$radius-pill};
+
+  // Elevation
+  --vet-shadow-raise: #{p.$shadow-raise};
+  --vet-shadow-float: #{p.$shadow-float};
+  --vet-shadow-drawer: #{p.$shadow-drawer};
+}
+
+.agt-dark {
+  --vet-page: #{p.$ink-950};
+  --vet-surface: #{p.$ink-900};
+  --vet-surface-muted: #{p.$ink-800};
+  --vet-border: #{p.$ink-800};
+
+  --vet-text: #{p.$ink-25};
+  --vet-text-muted: #{p.$ink-400};
+  --vet-text-soft: #{p.$ink-500};
+
+  --vet-action: #{p.$ink-100};
+  --vet-action-hover: #{p.$white};
+  --vet-action-contrast: #{p.$ink-900};
+  --vet-hover: #{p.$ink-800};
+
+  --vet-ok: #{p.$green-400};
+}

@@ -1,0 +1,47 @@
+<div class="dash">
+  <header class="dash__head">
+    <div>
+      <h1>{{ text().dashboard.title }}</h1>
+      <p class="dash__sub">{{ rows().length }} {{ text().dashboard.subtitle }}</p>
+    </div>
+  </header>
+
+  <div class="dash__table-wrap card">
+    <table class="dash__table">
+      <thead>
+        <tr>
+          <th>{{ text().dashboard.headers.case }}</th>
+          <th>{{ text().dashboard.headers.applicant }}</th>
+          <th>{{ text().dashboard.headers.country }}</th>
+          <th>{{ text().dashboard.headers.risk }}</th>
+          <th>{{ text().dashboard.headers.status }}</th>
+          <th>{{ text().dashboard.headers.submitted }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.id) {
+          <tr [class.is-selected]="selected()?.id === row.id" (click)="selected.set(row)">
+            <td class="mono">{{ row.id }}</td>
+            <td>{{ row.applicant }}</td>
+            <td class="mono">{{ row.country }}</td>
+            <td>
+              <span class="dash__risk mono" [class]="'is-' + riskLevel(row.risk)">
+                {{ row.risk }}
+              </span>
+            </td>
+            <td>
+              <span class="dash__status" [attr.data-status]="row.status">
+                {{ text().dashboard.status[row.status] }}
+              </span>
+            </td>
+            <td class="mono">{{ row.submitted }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (selected(); as row) {
+  <app-case-detail [row]="row" (closed)="selected.set(null)" />
+}

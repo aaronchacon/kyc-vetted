@@ -1,0 +1,47 @@
+<div class="admin">
+  <nav class="admin__rail" [attr.aria-label]="text().rail.navAria">
+    <a routerLink="/" class="admin__brand">
+      <span class="admin__logo" aria-hidden="true"></span>
+      <strong>KYC Vetted</strong>
+    </a>
+    <p class="admin__scope mono">{{ text().rail.scope }}</p>
+
+    <ul class="admin__nav">
+      @for (item of navItems; track item.key) {
+        <li>
+          @if (item.enabled) {
+            <a class="admin__nav-item is-active" href="#" (click)="$event.preventDefault()">
+              <span class="admin__nav-icon" aria-hidden="true">{{ item.icon }}</span>
+              {{ text().rail.nav[item.key] }}
+            </a>
+          } @else {
+            <span class="admin__nav-item is-disabled" [attr.title]="text().rail.notInDemo">
+              <span class="admin__nav-icon" aria-hidden="true">{{ item.icon }}</span>
+              {{ text().rail.nav[item.key] }}
+              <span class="admin__soon mono">{{ text().rail.soon }}</span>
+            </span>
+          }
+        </li>
+      }
+    </ul>
+
+    <div class="admin__rail-footer">
+      <div class="admin__toggles">
+        <app-language-toggle />
+        <app-theme-toggle />
+      </div>
+      <div class="admin__user">
+        <span class="admin__avatar mono" aria-hidden="true">AC</span>
+        <div>
+          <p class="admin__user-name">A. Chacón</p>
+          <p class="admin__user-role">{{ text().rail.userRole }}</p>
+        </div>
+      </div>
+      <a routerLink="/" class="admin__back">{{ text().rail.back }}</a>
+    </div>
+  </nav>
+
+  <main class="admin__main">
+    <router-outlet />
+  </main>
+</div>

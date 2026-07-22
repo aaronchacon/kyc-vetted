@@ -1,0 +1,73 @@
+<aside class="detail" [attr.aria-label]="text().detail.asideAria">
+  <header class="detail__head">
+    <div>
+      <p class="detail__eyebrow mono">{{ row().id }}</p>
+      <h2>{{ row().applicant }}</h2>
+    </div>
+    <button
+      type="button"
+      class="detail__close"
+      [attr.aria-label]="text().detail.closeAria"
+      (click)="closed.emit()"
+    >
+      ✕
+    </button>
+  </header>
+
+  <div class="detail__body">
+    <!-- 1. AI summary -->
+    <section class="detail__section">
+      <agt-summary
+        [title]="text().detail.summaryTitle"
+        [content]="summaryContent()"
+        [streaming]="summaryStreaming()"
+        [loading]="summaryLoading()"
+        (regenerate)="regenerateSummary()"
+      />
+    </section>
+
+    <!-- 2. Investigation chat + visible agent activity -->
+    <section class="detail__section">
+      <h3>{{ text().detail.investigate }}</h3>
+      @if (chat.toolCalls().length) {
+        <div class="detail__activity">
+          <p class="detail__activity-title">{{ text().detail.agentActivity }}</p>
+          @for (tc of chat.toolCalls(); track tc.id) {
+            <agt-tool-call [toolCall]="tc" />
+          }
+        </div>
+      }
+      <div class="detail__chat">
+        <agt-chat
+          [store]="chat"
+          [emptyTitle]="text().detail.chatEmptyTitle"
+          [suggestions]="chatSuggestions()"
+          [placeholder]="text().detail.chatPlaceholder"
+        />
+      </div>
+    </section>
+
+    <!-- 3. HERO: human-in-the-loop decision -->
+    <section class="detail__section">
+      <h3>{{ text().detail.decision }}</h3>
+      @if (!gate.pendingApproval() && !gate.isRunning() && !gateNarration()) {
+        <button type="button" class="btn btn--primary" (click)="requestDecision()">
+          {{ text().detail.requestDecision }}
+        </button>
+      }
+      @if (gateNarration()) {
+        <p class="detail__narration">{{ gateNarration() }}</p>
+      }
+      @if (gate.pendingApproval(); as approval) {
+        <agt-approval
+          [title]="text().detail.approvalTitle"
+          [action]="approval.action"
+          [detail]="approval.payload"
+          [editable]="true"
+          (approve)="onApprove(approval.id)"
+          (reject)="onReject(approval.id)"
+        />
+      }
+    </section>
+  </div>
+</aside>

@@ -1,0 +1,31 @@
+<section class="card step">
+  <h2>{{ text().review.heading }}</h2>
+  <p class="step__lead">{{ text().review.lead }}</p>
+
+  <agt-summary
+    [title]="text().review.summaryTitle"
+    [content]="summaryContent()"
+    [streaming]="summaryStreaming()"
+    [loading]="summaryLoading()"
+    (regenerate)="regenerate()"
+  />
+
+  <ul class="rev__fields">
+    @for (key of fieldKeys; track key) {
+      <li class="rev__field">
+        <span class="rev__label">{{ text().fieldLabels[key] }}</span>
+        <span class="rev__value mono">{{ displayValues()[key] || '—' }}</span>
+        <app-provenance-chip [provenance]="fields()[key].provenance" />
+      </li>
+    }
+  </ul>
+
+  <footer class="step__actions">
+    <button type="button" class="btn btn--ghost" (click)="back.emit()">
+      {{ text().back }}
+    </button>
+    <button type="button" class="btn btn--primary" (click)="submit()">
+      {{ text().review.submit }}
+    </button>
+  </footer>
+</section>
