@@ -28,9 +28,28 @@
 }
 
 .detail__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 2px;
   font-size: 0.75rem;
   color: var(--vet-text-muted);
+}
+
+.detail__status {
+  font-weight: 600;
+
+  &[data-status='in_review'] {
+    color: var(--vet-info);
+  }
+
+  &[data-status='approved'] {
+    color: var(--agt-state-success-color);
+  }
+
+  &[data-status='rejected'] {
+    color: var(--agt-state-danger-color);
+  }
 }
 
 .detail__close {

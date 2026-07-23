@@ -22,6 +22,11 @@ export const CaseStatus = {
 } as const;
 export type CaseStatus = (typeof CaseStatus)[keyof typeof CaseStatus];
 
+/** The outcome an officer can record on a case. */
+export type CaseDecision =
+  | typeof CaseStatus.Approved
+  | typeof CaseStatus.Rejected;
+
 /** A single case field with its provenance trail. */
 export interface CaseField {
   value: string;

@@ -1,0 +1,36 @@
+<div class="audit">
+  <a routerLink="/" class="audit__back">{{ text().rail.back }}</a>
+  <header class="audit__head">
+    <div>
+      <h1>{{ text().audit.title }}</h1>
+      <p class="audit__sub">{{ events().length }} {{ text().audit.subtitle }}</p>
+    </div>
+  </header>
+
+  <div class="audit__table-wrap card">
+    <table class="audit__table">
+      <thead>
+        <tr>
+          <th>{{ text().audit.headers.time }}</th>
+          <th>{{ text().audit.headers.case }}</th>
+          <th>{{ text().audit.headers.actor }}</th>
+          <th>{{ text().audit.headers.event }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (event of events(); track event.id) {
+          <tr>
+            <td class="mono">{{ event.timestamp }}</td>
+            <td class="mono">{{ event.caseId }}</td>
+            <td>
+              <span class="audit__actor" [attr.data-actor]="event.actor">
+                {{ text().audit.actors[event.actor] }}
+              </span>
+            </td>
+            <td>{{ text().audit.kinds[event.kind] }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

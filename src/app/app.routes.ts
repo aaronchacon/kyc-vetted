@@ -19,6 +19,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/console/dashboard/dashboard').then((m) => m.DashboardPage),
       },
+      {
+        path: 'audit',
+        loadComponent: () =>
+          import('./features/console/audit-log/audit-log').then((m) => m.AuditLogPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

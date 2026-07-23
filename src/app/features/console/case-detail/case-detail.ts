@@ -1,14 +1,32 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  type OnInit,
+  computed,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { AgtApproval, AgtChat, AgtSummary, AgtToolCall, injectAgent } from '@ng-agentic/core';
 import {
-  APPROVAL_TRANSPORT,
-  CASE_CHAT_TRANSPORT,
-  SUMMARY_TRANSPORT,
+  createApprovalTransport,
+  createCaseChatTransport,
+  createSummaryTransport,
 } from '../../../core/agent/transports';
-import { CASE_CHAT_SUGGESTIONS } from '../../../core/agent/fixtures/case-chat.fixture';
+import { buildCaseChatSuggestions } from '../../../core/agent/fixtures/case-chat.fixture';
 import { injectTexts } from '../../../core/i18n/i18n';
+import { LocaleService } from '../../../core/i18n/locale.service';
+import { CaseDecisionsService } from '../../../core/services/case-decisions.service';
 import { CaseService } from '../../../core/services/case.service';
-import { CaseStatus, type CaseRow } from '../../../core/models/case.model';
+import {
+  snapshotFromLiveCase,
+  snapshotFromRow,
+} from '../../../core/models/case-snapshot';
+import {
+  CaseStatus,
+  type CaseDecision,
+  type CaseRow,
+} from '../../../core/models/case.model';
 import { CONSOLE_I18N } from '../console.i18n';
 
 @Component({
@@ -18,25 +36,51 @@ import { CONSOLE_I18N } from '../console.i18n';
   templateUrl: './case-detail.html',
   styleUrl: './case-detail.scss',
 })
-export class CaseDetail {
+export class CaseDetail implements OnInit {
   private readonly caseSvc = inject(CaseService);
+  private readonly decisionsSvc = inject(CaseDecisionsService);
+  private readonly locale = inject(LocaleService).locale;
 
   protected readonly text = injectTexts(CONSOLE_I18N);
 
   readonly row = input.required<CaseRow>();
   readonly closed = output<void>();
 
-  protected readonly summary = injectAgent({
-    transport: inject(SUMMARY_TRANSPORT),
-  });
-  protected readonly chat = injectAgent({
-    transport: inject(CASE_CHAT_TRANSPORT),
-  });
-  protected readonly gate = injectAgent({
-    transport: inject(APPROVAL_TRANSPORT),
+  /**
+   * Real data for the open case: the live onboarding case reuses the exact
+   * form values (name accepted, residence picked); synthetic backlog rows
+   * derive plausible values from the row itself.
+   */
+  private readonly snapshot = computed(() => {
+    const row = this.row();
+    return row.id === this.caseSvc.caseId
+      ? snapshotFromLiveCase(
+          this.caseSvc.caseId,
+          this.caseSvc.fields(),
+          this.caseSvc.riskScore(),
+          this.locale(),
+        )
+      : snapshotFromRow(row, this.locale());
   });
 
-  protected readonly chatSuggestions = injectTexts(CASE_CHAT_SUGGESTIONS);
+  protected readonly summary = injectAgent({
+    transport: createSummaryTransport(this.snapshot, this.locale),
+  });
+  protected readonly chat = injectAgent({
+    transport: createCaseChatTransport(this.snapshot, this.locale),
+  });
+  protected readonly gate = injectAgent({
+    transport: createApprovalTransport(this.snapshot, this.locale),
+  });
+
+  protected readonly chatSuggestions = computed(() =>
+    buildCaseChatSuggestions(this.snapshot(), this.locale()),
+  );
+
+  /** Current status: the officer's session decision wins over the row data. */
+  protected readonly status = computed(
+    () => this.decisionsSvc.decisions()[this.row().id] ?? this.row().status,
+  );
 
   private readonly lastSummaryMessage = computed(() => {
     const msgs = this.summary.messages();
@@ -58,7 +102,8 @@ export class CaseDetail {
     return content.replace(/\*\*/g, '');
   });
 
-  constructor() {
+  ngOnInit(): void {
+    // The snapshot depends on the row input, which is only set by now.
     this.summary.send('Summarize this case');
   }
 
@@ -73,11 +118,18 @@ export class CaseDetail {
 
   protected onApprove(id: string): void {
     this.gate.approve(id);
-    this.caseSvc.status.set(CaseStatus.Approved);
+    this.decide(CaseStatus.Approved);
   }
 
   protected onReject(id: string): void {
     this.gate.reject(id);
-    this.caseSvc.status.set(CaseStatus.Rejected);
+    this.decide(CaseStatus.Rejected);
+  }
+
+  private decide(status: CaseDecision): void {
+    this.decisionsSvc.decide(this.row().id, status);
+    if (this.row().id === this.caseSvc.caseId) {
+      this.caseSvc.status.set(status);
+    }
   }
 }

@@ -31,7 +31,8 @@ export const CASES: CaseRow[] = [
     applicant: 'Priya Natarajan',
     country: 'PRT',
     risk: 87,
-    status: CaseStatus.Rejected,
+    // Kept open on purpose: the high-risk path a visitor can walk end-to-end.
+    status: CaseStatus.InReview,
     submitted: '2026-07-20',
   },
   {

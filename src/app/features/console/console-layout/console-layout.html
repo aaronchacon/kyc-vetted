@@ -9,8 +9,13 @@
     <ul class="admin__nav">
       @for (item of navItems; track item.key) {
         <li>
-          @if (item.enabled) {
-            <a class="admin__nav-item is-active" href="#" (click)="$event.preventDefault()">
+          @if (item.link; as link) {
+            <a
+              class="admin__nav-item"
+              [routerLink]="link"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: item.exact }"
+            >
               <span class="admin__nav-icon" aria-hidden="true">{{ item.icon }}</span>
               {{ text().rail.nav[item.key] }}
             </a>

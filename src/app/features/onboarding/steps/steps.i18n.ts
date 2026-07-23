@@ -64,7 +64,7 @@ export const STEPS_I18N: Localized<typeof EN> = {
       docType: 'Tipo de documento',
       docNumber: 'Número de documento',
       dob: 'Fecha de nacimiento',
-      expiry: 'Caducidad del documento',
+      expiry: 'Vencimiento del documento',
       nationality: 'Nacionalidad',
     },
     identity: {
@@ -76,7 +76,7 @@ export const STEPS_I18N: Localized<typeof EN> = {
     },
     document: {
       heading: 'Verifica tu documento de identidad',
-      lead: 'Sube un pasaporte o documento de identidad. Nuestro modelo de visión extrae los datos y rellena el formulario por ti — tú mantienes el control de cada campo.',
+      lead: 'Sube un pasaporte o documento de identidad. Nuestro modelo de visión extrae los datos y llena el formulario por ti — tú mantienes el control de cada campo.',
       sampleAlt: 'Pasaporte de muestra: Anna Maria Eriksson',
       hint: 'Esta es una demo pública — usa el documento de muestra incluido.',
       useSample: 'Usar pasaporte de muestra',
@@ -87,7 +87,7 @@ export const STEPS_I18N: Localized<typeof EN> = {
     verification: {
       heading: 'Resultados de la verificación',
       lead: 'Cada comprobación automática, paso a paso — nada ocurre en una caja negra.',
-      planTitle: 'Traza de verificación',
+      planTitle: 'Detalle de la verificación',
       docVerified: '✓ Documento verificado',
       sanctionsClear: '✓ Sin sanciones',
       riskLabel: 'Riesgo',
@@ -95,7 +95,7 @@ export const STEPS_I18N: Localized<typeof EN> = {
     },
     review: {
       heading: 'Revisa y envía',
-      lead: 'Un oficial de cumplimiento verá exactamente esto: el resumen de la IA y de dónde salió cada valor.',
+      lead: 'Un oficial de compliance verá exactamente esto: el resumen de la IA y de dónde salió cada valor.',
       summaryTitle: 'Resumen del caso',
       submit: 'Enviar a revisión →',
     },

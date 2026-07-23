@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { injectTexts } from '../../../core/i18n/i18n';
 import { Theme, ThemeService } from '../../../core/services/theme.service';
 import { LanguageToggle } from '../../../shared/ui/language-toggle/language-toggle';
@@ -9,16 +9,18 @@ import { CONSOLE_I18N, type ConsoleNavKey } from '../console.i18n';
 interface ConsoleNavItem {
   key: ConsoleNavKey;
   icon: string;
-  /** Only "Cases" is functional in the demo; the rest set the scene. */
-  enabled: boolean;
+  /** Cases and the audit log are functional; the rest set the scene. */
+  link: string | null;
+  /** Match the route exactly when highlighting (for the index route). */
+  exact: boolean;
 }
 
 const CONSOLE_NAV: ConsoleNavItem[] = [
-  { key: 'cases', icon: '▤', enabled: true },
-  { key: 'screening', icon: '◎', enabled: false },
-  { key: 'reports', icon: '▥', enabled: false },
-  { key: 'audit', icon: '≡', enabled: false },
-  { key: 'settings', icon: '⚙', enabled: false },
+  { key: 'cases', icon: '▤', link: '/admin', exact: true },
+  { key: 'screening', icon: '◎', link: null, exact: false },
+  { key: 'reports', icon: '▥', link: null, exact: false },
+  { key: 'audit', icon: '≡', link: '/admin/audit', exact: false },
+  { key: 'settings', icon: '⚙', link: null, exact: false },
 ];
 
 /**
@@ -28,7 +30,7 @@ const CONSOLE_NAV: ConsoleNavItem[] = [
 @Component({
   selector: 'app-console-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, LanguageToggle, ThemeToggle],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LanguageToggle, ThemeToggle],
   templateUrl: './console-layout.html',
   styleUrl: './console-layout.scss',
 })

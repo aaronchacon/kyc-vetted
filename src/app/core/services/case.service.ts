@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { AuditActor, AuditKind } from '../models/audit.model';
 import {
   CaseStatus,
   FIELD_KEYS,
@@ -6,6 +7,7 @@ import {
   type CaseField,
   type FieldKey,
 } from '../models/case.model';
+import { AuditLogService } from './audit-log.service';
 
 const EMPTY_FIELDS: Record<FieldKey, CaseField> = Object.fromEntries(
   FIELD_KEYS.map((key) => [key, { value: '', provenance: Provenance.Empty }]),
@@ -19,6 +21,8 @@ const EMPTY_FIELDS: Record<FieldKey, CaseField> = Object.fromEntries(
 @Injectable({ providedIn: 'root' })
 export class CaseService {
   readonly caseId = 'KYC-2041';
+
+  private readonly audit = inject(AuditLogService);
 
   private readonly _fields = signal<Record<FieldKey, CaseField>>(EMPTY_FIELDS);
   readonly fields = this._fields.asReadonly();
@@ -42,9 +46,12 @@ export class CaseService {
     this.patch(key, { value, provenance: Provenance.Ai, confidence });
   }
 
-  /** Hand the case over to compliance review. */
+  /** Hand the case over to compliance review — the trail goes on the record. */
   submit(): void {
     this.status.set(CaseStatus.InReview);
+    this.audit.record(this.caseId, AuditActor.Officer, AuditKind.CaseCreated);
+    this.audit.record(this.caseId, AuditActor.Ai, AuditKind.AiExtraction);
+    this.audit.record(this.caseId, AuditActor.Ai, AuditKind.Screening);
   }
 
   private patch(key: FieldKey, field: CaseField): void {

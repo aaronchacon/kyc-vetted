@@ -245,10 +245,11 @@
   animation: stamp-in 0.45s cubic-bezier(0.2, 1.6, 0.35, 1) 1.1s both;
 }
 
-.agt-dark .land__stamp {
+/* The theme class lives on <html>, outside this component's scope — a plain
+   descendant selector never matches, so reach out with :host-context. */
+:host-context(.agt-dark) .land__stamp {
   /* multiply disappears on dark surfaces — plain ink works better there */
   mix-blend-mode: normal;
-  opacity: 0.9;
 }
 
 .land__stamp-title {

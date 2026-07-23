@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
 import { AgtSummary, injectAgent } from '@ng-agentic/core';
-import { SUMMARY_TRANSPORT } from '../../../../core/agent/transports';
+import { createSummaryTransport } from '../../../../core/agent/transports';
 import { CaseService } from '../../../../core/services/case.service';
 import { COUNTRIES, countryLabel } from '../../../../core/data/countries.const';
 import { injectTexts } from '../../../../core/i18n/i18n';
 import { LocaleService } from '../../../../core/i18n/locale.service';
+import { snapshotFromLiveCase } from '../../../../core/models/case-snapshot';
 import { FIELD_KEYS, type FieldKey } from '../../../../core/models/case.model';
 import { ProvenanceChip } from '../../../../shared/ui/provenance-chip/provenance-chip';
 import { STEPS_I18N } from '../steps.i18n';
@@ -19,8 +20,19 @@ import { STEPS_I18N } from '../steps.i18n';
 export class ReviewStep {
   private readonly caseSvc = inject(CaseService);
   private readonly locale = inject(LocaleService).locale;
+
+  /** Real case data — the summary narrates exactly what the form holds. */
+  private readonly snapshot = computed(() =>
+    snapshotFromLiveCase(
+      this.caseSvc.caseId,
+      this.caseSvc.fields(),
+      this.caseSvc.riskScore(),
+      this.locale(),
+    ),
+  );
+
   private readonly summary = injectAgent({
-    transport: inject(SUMMARY_TRANSPORT),
+    transport: createSummaryTransport(this.snapshot, this.locale),
   });
 
   readonly submitted = output<void>();

@@ -27,7 +27,7 @@ const localized = (
 
 export const ASSISTANT_SUGGESTIONS: Localized<string[]> = {
   en: ['Why do you need my passport?', 'Is my data safe?', 'How long does this take?'],
-  es: ['¿Por qué necesitan mi pasaporte?', '¿Están seguros mis datos?', '¿Cuánto tarda esto?'],
+  es: ['¿Por qué necesitan mi pasaporte?', '¿Mis datos están seguros?', '¿Cuánto tarda esto?'],
 };
 
 export const ASSISTANT_ROUTES: FixtureRoute[] = [
@@ -39,8 +39,8 @@ export const ASSISTANT_ROUTES: FixtureRoute[] = [
         "We're required by **anti-money-laundering (AML) regulations** to verify the identity of every customer. Your passport lets us confirm your legal name, nationality and date of birth against official records. It's used only for verification — never for marketing.",
       ],
       es: [
-        'El usuario pregunta por la base legal de la recogida de documentos. Fundamento la respuesta en las obligaciones de AML/KYC.',
-        'La **normativa contra el blanqueo de capitales (AML)** nos obliga a verificar la identidad de cada cliente. Tu pasaporte nos permite confirmar tu nombre legal, nacionalidad y fecha de nacimiento contra registros oficiales. Se usa únicamente para la verificación — nunca con fines comerciales.',
+        'El usuario pregunta por la base legal para solicitar documentos. Fundamento la respuesta en las obligaciones de AML/KYC.',
+        'La **normativa contra el lavado de dinero (AML)** nos obliga a verificar la identidad de cada cliente. Tu pasaporte nos permite confirmar tu nombre legal, nacionalidad y fecha de nacimiento contra registros oficiales. Se usa únicamente para la verificación — nunca con fines comerciales.',
       ],
     }),
   },
@@ -53,7 +53,7 @@ export const ASSISTANT_ROUTES: FixtureRoute[] = [
       ],
       es: [
         'Pregunta sobre el tratamiento de datos. Respondo con la política de retención y acceso.',
-        'Tus documentos se cifran en tránsito y en reposo, se almacenan en la UE y se eliminan automáticamente **90 días** después de cerrarse tu caso. Solo los oficiales de cumplimiento pueden acceder a ellos, y cada acceso queda registrado.',
+        'Tus documentos se cifran en tránsito y en reposo, se almacenan en la UE y se eliminan automáticamente **90 días** después de cerrarse tu caso. Solo los oficiales de compliance pueden acceder a ellos, y cada acceso queda registrado.',
       ],
     }),
   },
@@ -66,7 +66,7 @@ export const ASSISTANT_ROUTES: FixtureRoute[] = [
       ],
       es: [
         'Pregunta sobre plazos. Cito el SLA estándar.',
-        'La mayoría de las verificaciones terminan en **menos de 2 minutos**. Si tu caso requiere revisión manual por un oficial de cumplimiento, puede tardar hasta 24 horas — en cualquier caso te avisaremos por correo electrónico.',
+        'La mayoría de las verificaciones terminan en **menos de 2 minutos**. Si tu caso requiere revisión manual por un oficial de compliance, puede tardar hasta 24 horas — en cualquier caso te avisaremos por correo electrónico.',
       ],
     }),
   },
