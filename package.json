@@ -17,14 +17,14 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
-    "@ng-agentic/core": "^0.1.1",
-    "@ng-agentic/themes": "^0.1.1",
+    "@ng-agentic/core": "^0.2.1",
+    "@ng-agentic/themes": "^0.2.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^21.2.19",
-    "@angular/cli": "^21.2.19",
+    "@angular/cli": "^21.0.4",
     "@angular/compiler-cli": "^21.2.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
