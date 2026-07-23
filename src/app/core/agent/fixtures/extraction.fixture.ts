@@ -94,8 +94,8 @@ export const EXTRACTION_SCRIPT: Localized<FixtureScript> = {
   es: script({
     extract: 'Extrayendo datos del documento',
     validate: 'Validando MRZ y elementos de seguridad',
-    score: 'Puntuando contra el modelo de riesgo',
+    score: 'Evaluando contra el modelo de riesgo',
     closing:
-      '**6 campos extraídos** con confianza alta. Revisa las sugerencias de abajo — acéptalas o edita cualquier dato que no cuadre.',
+      '**6 campos extraídos** con alta confianza. Revisa las sugerencias de abajo — acéptalas o edita cualquier dato que no cuadre.',
   }),
 };

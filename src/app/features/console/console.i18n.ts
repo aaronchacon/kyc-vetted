@@ -34,6 +34,28 @@ const EN = {
       rejected: 'Rejected',
     },
   },
+  audit: {
+    title: 'Audit log',
+    /** Rendered after the live event count. */
+    subtitle: 'recorded events · human and AI actions, side by side',
+    headers: {
+      time: 'Time',
+      case: 'Case',
+      actor: 'Actor',
+      event: 'Event',
+    },
+    actors: {
+      ai: 'AI',
+      officer: 'Officer',
+    },
+    kinds: {
+      case_created: 'Case created',
+      ai_extraction: 'AI field extraction',
+      screening: 'Sanctions & media screening',
+      decision_approved: 'Decision: approved',
+      decision_rejected: 'Decision: rejected',
+    },
+  },
   detail: {
     asideAria: 'Case detail',
     closeAria: 'Close case detail',
@@ -56,7 +78,7 @@ export const CONSOLE_I18N: Localized<typeof EN> = {
       scope: 'Consola de Compliance',
       nav: {
         cases: 'Casos',
-        screening: 'Cribado',
+        screening: 'Screening',
         reports: 'Informes',
         audit: 'Registro de auditoría',
         settings: 'Ajustes',
@@ -68,7 +90,7 @@ export const CONSOLE_I18N: Localized<typeof EN> = {
     },
     dashboard: {
       title: 'Casos',
-      subtitle: 'casos abiertos y recientes · ordenados por envío',
+      subtitle: 'casos abiertos y recientes · ordenados por fecha de envío',
       headers: {
         case: 'Caso',
         applicant: 'Solicitante',
@@ -81,6 +103,27 @@ export const CONSOLE_I18N: Localized<typeof EN> = {
         in_review: 'En revisión',
         approved: 'Aprobado',
         rejected: 'Rechazado',
+      },
+    },
+    audit: {
+      title: 'Registro de auditoría',
+      subtitle: 'eventos registrados · acciones humanas y de IA, lado a lado',
+      headers: {
+        time: 'Hora',
+        case: 'Caso',
+        actor: 'Actor',
+        event: 'Evento',
+      },
+      actors: {
+        ai: 'IA',
+        officer: 'Oficial',
+      },
+      kinds: {
+        case_created: 'Caso creado',
+        ai_extraction: 'Extracción de campos por IA',
+        screening: 'Screening de sanciones y medios',
+        decision_approved: 'Decisión: aprobado',
+        decision_rejected: 'Decisión: rechazado',
       },
     },
     detail: {

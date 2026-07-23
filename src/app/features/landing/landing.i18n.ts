@@ -62,8 +62,8 @@ export const LANDING_I18N: Localized<typeof EN> = {
     },
     hero: {
       eyebrow: '// ONBOARDING ASISTIDO POR IA · DEMO',
-      title: 'El onboarding KYC que <span class="land__grad">se rellena solo.</span>',
-      lead: 'Sube un documento y mira cómo el formulario se completa solo: cada campo rellenado por la IA está etiquetado, cada acción del agente es visible y hay una aprobación humana antes de que nada sea definitivo.',
+      title: 'El onboarding KYC que <span class="land__grad">se llena solo.</span>',
+      lead: 'Sube un documento y mira cómo el formulario se completa solo: cada campo que llena la IA queda etiquetado, cada acción del agente es visible y hay una aprobación humana antes de que nada sea definitivo.',
       ctaDemo: 'Prueba la demo →',
       ctaConsole: 'Abre la consola',
       fine: 'sin backend · no se guardan datos · solo documentos de ejemplo',
@@ -84,18 +84,18 @@ export const LANDING_I18N: Localized<typeof EN> = {
     steps: {
       one: {
         num: '01',
-        title: 'Extraer',
-        body: 'Un modelo de visión lee el documento y propone cada campo — con puntuaciones de confianza, nunca en silencio.',
+        title: 'Extracción',
+        body: 'Un modelo de visión lee el documento y propone cada campo — con su nivel de confianza, nunca en silencio.',
       },
       two: {
         num: '02',
-        title: 'Cribar',
-        body: 'Las comprobaciones de sanciones y medios adversos se ejecutan como llamadas a herramientas visibles: el trabajo del agente, paso a paso.',
+        title: 'Screening',
+        body: 'Las verificaciones de sanciones y medios adversos se ejecutan como llamadas a herramientas visibles: el trabajo del agente, paso a paso.',
       },
       three: {
         num: '03',
-        title: 'Aprobar',
-        body: 'Nada se cierra sin una persona. La ejecución se detiene en una puerta de decisión que resuelve un responsable de cumplimiento.',
+        title: 'Aprobación',
+        body: 'Nada se cierra sin una persona. La ejecución se pausa en un punto de aprobación que resuelve un oficial de compliance.',
       },
     },
     footer: {

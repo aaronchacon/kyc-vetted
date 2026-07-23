@@ -9,7 +9,7 @@ const EN = {
 export const PROVENANCE_CHIP_I18N: Localized<typeof EN> = {
   en: EN,
   es: {
-    ai: '✦ Rellenado por IA',
+    ai: '✦ Llenado por IA',
     human: 'Editado por ti',
     empty: '—',
   },

@@ -28,8 +28,8 @@ export const WIZARD_I18N: Localized<typeof EN> = {
       title: 'Verificación completada — pendiente de revisión',
       beforeId: 'El caso',
       afterId:
-        'fue creado. Un oficial de cumplimiento tomará la decisión final — normalmente en menos de 24 horas.',
-      cta: 'Abrir la consola de cumplimiento →',
+        'fue creado. Un oficial de compliance tomará la decisión final — normalmente en menos de 24 horas.',
+      cta: 'Abrir la consola de compliance →',
     },
     sidebarTitle: 'Asistente de KYC Vetted',
     chat: {

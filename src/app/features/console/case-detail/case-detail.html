@@ -1,7 +1,12 @@
 <aside class="detail" [attr.aria-label]="text().detail.asideAria">
   <header class="detail__head">
     <div>
-      <p class="detail__eyebrow mono">{{ row().id }}</p>
+      <p class="detail__eyebrow mono">
+        {{ row().id }}
+        <span class="detail__status" [attr.data-status]="status()">
+          {{ text().dashboard.status[status()] }}
+        </span>
+      </p>
       <h2>{{ row().applicant }}</h2>
     </div>
     <button
@@ -59,11 +64,13 @@
         <p class="detail__narration">{{ gateNarration() }}</p>
       }
       @if (gate.pendingApproval(); as approval) {
+        <!-- Edit stays hidden until Phase 2: editing a payload only makes
+             sense against a real agent run (see README). -->
         <agt-approval
           [title]="text().detail.approvalTitle"
           [action]="approval.action"
           [detail]="approval.payload"
-          [editable]="true"
+          [editable]="false"
           (approve)="onApprove(approval.id)"
           (reject)="onReject(approval.id)"
         />
